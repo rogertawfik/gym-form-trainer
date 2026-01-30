@@ -1,0 +1,102 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Packaging/build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+.cache
+nosetests.xml
+test-results/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Compiled extensions
+*.so
+*.dll
+*.dylib
+
+# Project-specific data, models and outputs
+workout_logs/
+*.csv
+# placeholder screenshot is referenced in README; ignored until added
+demo_screenshot.png
+data/
+datasets/
+models/
+outputs/
+results/
+
+# ML model files
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.pb
+*.onnx
+
+# Media
+*.mp4
+*.avi
+*.mov
+*.png
+*.jpg
+*.jpeg
+
+# Environment files / secrets
+.env
+.env.*
+
+# Misc
+*.bak
+*.tmp
+*.swp
+*.DS_Store
+
+# Local debug/test files
+*.local
+*.debug
+*_debug.*
+
+# Node/npm (if any front-end tooling is added later)
+node_modules/
+package-lock.json
+
+# OS-specific Thumbs
+Thumbs.db
+desktop.ini
