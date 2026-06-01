@@ -44,17 +44,23 @@ class PoseDetector:
             min_tracking_confidence=min_tracking_confidence,
         )
 
-    def process_frame(self, frame: np.ndarray) -> Tuple[np.ndarray, Optional[List[Tuple[float, float, float]]]]:
+    def process_frame(self, frame: np.ndarray) -> Tuple[np.ndarray, Optional[List[Tuple[float, float, float, float]]]]:
         """Process a BGR `frame` and return (annotated_frame, landmarks).
 
-        Landmarks are returned as a list of (x, y, z) in pixel coordinates (x,y)
-        and normalized depth z as provided by MediaPipe. If no pose detected,
+        Landmarks are returned as a list of (x, y, z, visibility) in pixel coordinates (x,y),
+        normalized depth z, and visibility as provided by MediaPipe. If no pose detected,
         returns (annotated_frame, None).
         """
         if frame is None:
             raise ValueError("frame is None")
 
-        image_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        if len(frame.shape) == 2:
+            image_rgb = cv2.cvtColor(frame, cv2.COLOR_GRAY2RGB)
+        elif frame.shape[2] == 4:
+            image_rgb = cv2.cvtColor(frame, cv2.COLOR_BGRA2RGB)
+        else:
+            image_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            
         results = self.pose.process(image_rgb)
         annotated = frame.copy()
 
@@ -64,10 +70,11 @@ class PoseDetector:
         image_height, image_width = frame.shape[:2]
         landmarks = []
         for lm in results.pose_landmarks.landmark:
-            x_px = int(lm.x * image_width)
-            y_px = int(lm.y * image_height)
+            x_px = lm.x * image_width
+            y_px = lm.y * image_height
             z = lm.z
-            landmarks.append((x_px, y_px, z))
+            visibility = lm.visibility
+            landmarks.append((x_px, y_px, z, visibility))
 
         # Draw landmarks and connections for visualization
         self.drawing.draw_landmarks(

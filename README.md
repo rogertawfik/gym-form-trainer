@@ -68,7 +68,7 @@ Note: view-mode behavior uses Windows APIs to read screen size and OpenCV fullsc
 - **Technologies:** MediaPipe, OpenCV, NumPy
 - **Key algorithms:**
 	- Angle calculation using vector math between 2D landmarks
-	- Smoothing (e.g., exponential moving average) to reduce landmark jitter
+	- Smoothing (e.g., simple sliding window mean) to reduce landmark jitter
 	- Simple state machine for rep detection (up/down thresholds)
 
 ## Future Enhancements
